@@ -115,8 +115,9 @@ public sealed class OdptClient(IHttpClientFactory httpClientFactory, ILogger<Odp
             throw new McpException($"ODPT のアクセストークンが設定されていません。https://developer.odpt.org/ でユーザー登録して発行したトークンを、環境変数 {TokenVariable} に入れて MCP サーバーを起動してください。");
 
         var query = new StringBuilder();
+        // 名前のコロンも %3A にして送る（acl%3AconsumerKey）。コロン付きのパラメーター名を扱えない実行環境があるため。ODPT はどちらでも受け付ける
         foreach (var (k, v) in filters.Append(("acl:consumerKey", token.Trim())))
-            query.Append(query.Length == 0 ? '?' : '&').Append(k).Append('=').Append(Uri.EscapeDataString(v));
+            query.Append(query.Length == 0 ? '?' : '&').Append(Uri.EscapeDataString(k)).Append('=').Append(Uri.EscapeDataString(v));
 
         var http = httpClientFactory.CreateClient(HttpClientName);
         logger.LogInformation("GET {Type}", type);
