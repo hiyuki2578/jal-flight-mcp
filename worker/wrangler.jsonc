@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jal-flight-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+  // シークレット（wrangler secret put で設定）: ODPT_ACCESS_TOKEN、MCP_AUTH_TOKEN
+}

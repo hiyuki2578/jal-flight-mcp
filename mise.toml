@@ -1,0 +1,24 @@
+[tools]
+dotnet = "10.0.402"
+node = "24.22.2"
+
+[tasks.build]
+run = "dotnet build src/JalFlightMcp -c Release"
+
+[tasks.run]
+description = "MCP サーバーを stdio で起動"
+run = "dotnet run --project src/JalFlightMcp -c Release --no-launch-profile"
+
+[tasks.publish]
+description = "このマシン向けの自己完結型単一バイナリを ./dist に出力（.NET ランタイム不要）"
+run = "dotnet publish src/JalFlightMcp -c Release --use-current-runtime --self-contained -p:PublishSingleFile=true -o dist"
+
+[tasks.worker-dev]
+description = "Cloudflare Workers 版をローカルで起動（http://127.0.0.1:8787/mcp、シークレットは worker/.dev.vars）"
+dir = "worker"
+run = "npm install && npx wrangler dev --ip 127.0.0.1"
+
+[tasks.worker-deploy]
+description = "Cloudflare Workers 版をデプロイ"
+dir = "worker"
+run = "npm install && npm run typecheck && npx wrangler deploy"
