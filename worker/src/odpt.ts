@@ -123,7 +123,8 @@ export class OdptClient {
       throw new UserError("ODPT のアクセストークンが設定されていません。https://developer.odpt.org/ でユーザー登録して発行したトークンを、Worker のシークレット ODPT_ACCESS_TOKEN に入れてください。");
 
     const query = [...filters, ["acl:consumerKey", token]]
-      .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
+      // 名前のコロンも %3A にして送る（acl%3AconsumerKey）。コロン付きのパラメーター名を扱えない実行環境があるため。ODPT はどちらでも受け付ける
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
       .join("&");
     const response = await fetch(`${this.baseUrl.replace(/\/?$/, "/")}${type}?${query}`, {
       headers: { Accept: "application/json" },
